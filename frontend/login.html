@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - I.E.M.S</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body class="auth-page">
+    <div class="auth-container">
+        <div class="row g-0 h-100">
+            <!-- Left Side - Branding -->
+            <div class="col-lg-6 auth-brand-side">
+                <div class="auth-brand-content">
+                    <a href="index.html" class="brand-logo">
+                        <span class="material-icons">school</span>
+                        <span>I.E.M.S</span>
+                    </a>
+                    <h1 class="brand-title">Welcome Back</h1>
+                    <p class="brand-subtitle">Sign in to access your dashboard and manage your educational institution</p>
+                    
+                    <div class="auth-features">
+                        <div class="auth-feature">
+                            <span class="material-icons">check_circle</span>
+                            <span>Secure Authentication</span>
+                        </div>
+                        <div class="auth-feature">
+                            <span class="material-icons">check_circle</span>
+                            <span>Real-time Updates</span>
+                        </div>
+                        <div class="auth-feature">
+                            <span class="material-icons">check_circle</span>
+                            <span>Multi-device Access</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Side - Login Form -->
+            <div class="col-lg-6 auth-form-side">
+                <div class="auth-form-content">
+                    <div class="auth-header">
+                        <h2>Sign In</h2>
+                        <p>Enter your credentials to access your account</p>
+                    </div>
+
+                    <form id="loginForm" class="auth-form">
+                        <div class="alert alert-danger d-none" id="errorAlert"></div>
+
+                        <div class="form-group mb-3">
+                            <label for="email" class="form-label">Email Address</label>
+                            <div class="input-group">
+                                <span class="input-icon">
+                                    <span class="material-icons">email</span>
+                                </span>
+                                <input 
+                                    type="email" 
+                                    class="form-control" 
+                                    id="email" 
+                                    placeholder="Enter your email"
+                                    required
+                                >
+                            </div>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label for="password" class="form-label">Password</label>
+                            <div class="input-group">
+                                <span class="input-icon">
+                                    <span class="material-icons">lock</span>
+                                </span>
+                                <input 
+                                    type="password" 
+                                    class="form-control" 
+                                    id="password" 
+                                    placeholder="Enter your password"
+                                    required
+                                >
+                                <button class="btn-toggle-password" type="button" onclick="togglePassword()">
+                                    <span class="material-icons" id="toggleIcon">visibility</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="form-options mb-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="rememberMe">
+                                <label class="form-check-label" for="rememberMe">
+                                    Remember me
+                                </label>
+                            </div>
+                            <a href="forgot-password.html" class="forgot-link">Forgot Password?</a>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 btn-auth" id="loginBtn">
+                            Sign In
+                        </button>
+
+                        <div class="auth-divider">
+                            <span>OR</span>
+                        </div>
+
+                        <div class="social-auth">
+                            <button type="button" class="btn btn-social">
+                                <img src="https://www.google.com/favicon.ico" alt="Google" width="20">
+                                Continue with Google
+                            </button>
+                        </div>
+
+                        <div class="auth-footer">
+                            <p>Don't have an account? <a href="register.html">Sign up</a></p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Redirect if already logged in
+        window.IEMS.redirectIfAuthenticated();
+
+        // Toggle password visibility
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const toggleIcon = document.getElementById('toggleIcon');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.textContent = 'visibility_off';
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.textContent = 'visibility';
+            }
+        }
+
+        // Handle login form submission
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const loginBtn = document.getElementById('loginBtn');
+            const errorAlert = document.getElementById('errorAlert');
+            
+            // Hide previous errors
+            errorAlert.classList.add('d-none');
+            
+            // Show loading state
+            window.IEMS.showLoading(loginBtn);
+            
+            try {
+                const result = await window.IEMS.api.login({ email, password });
+                
+                if (result.success) {
+                    window.IEMS.showToast('Login successful! Redirecting...', 'success');
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 1000);
+                } else {
+                    errorAlert.textContent = result.error || 'Login failed. Please try again.';
+                    errorAlert.classList.remove('d-none');
+                    window.IEMS.hideLoading(loginBtn, 'Sign In');
+                }
+            } catch (error) {
+                errorAlert.textContent = 'An unexpected error occurred. Please try again.';
+                errorAlert.classList.remove('d-none');
+                window.IEMS.hideLoading(loginBtn, 'Sign In');
+            }
+        });
+    </script>
+</body>
+</html>

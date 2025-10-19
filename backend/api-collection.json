@@ -1,0 +1,682 @@
+{
+  "info": {
+    "name": "I.E.M.S API",
+    "description": "Complete API collection for I.E.M.S Backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000/api/v1",
+      "type": "string"
+    },
+    {
+      "key": "accessToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "refreshToken",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"teacher@school.com\",\n  \"password\": \"SecurePassword123\",\n  \"name\": \"John Doe\",\n  \"role\": \"teacher\",\n  \"phone\": \"+1234567890\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();",
+                  "if (response.access_token) {",
+                  "    pm.collectionVariables.set('accessToken', response.access_token);",
+                  "    pm.collectionVariables.set('refreshToken', response.refresh_token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"teacher@school.com\",\n  \"password\": \"SecurePassword123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/me",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "me"]
+            }
+          }
+        },
+        {
+          "name": "Refresh Token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refresh_token\": \"{{refreshToken}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/refresh",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "refresh"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Schools",
+      "item": [
+        {
+          "name": "Create School",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test High School\",\n  \"address\": \"123 Education Street, City\",\n  \"config\": {}\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/schools",
+              "host": ["{{baseUrl}}"],
+              "path": ["schools"]
+            }
+          }
+        },
+        {
+          "name": "Get School",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/schools/:schoolId",
+              "host": ["{{baseUrl}}"],
+              "path": ["schools", ":schoolId"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Students",
+      "item": [
+        {
+          "name": "Enroll Student",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"school_id\": \"uuid-here\",\n  \"admission_no\": \"2024001\",\n  \"dob\": \"2010-05-15\",\n  \"grade_level\": \"Grade 10\",\n  \"guardian_info\": {\n    \"guardian_name\": \"Jane Doe\",\n    \"guardian_phone\": \"+1234567890\",\n    \"guardian_email\": \"jane@example.com\"\n  },\n  \"health_info\": {\n    \"allergies\": \"None\",\n    \"medical_conditions\": \"None\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/students",
+              "host": ["{{baseUrl}}"],
+              "path": ["students"]
+            }
+          }
+        },
+        {
+          "name": "Get Student",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/students/:studentId",
+              "host": ["{{baseUrl}}"],
+              "path": ["students", ":studentId"]
+            }
+          }
+        },
+        {
+          "name": "List Students by School",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/students/school/:schoolId?status=active&page=1&per_page=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["students", "school", ":schoolId"],
+              "query": [
+                {"key": "status", "value": "active"},
+                {"key": "page", "value": "1"},
+                {"key": "per_page", "value": "20"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Student",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"grade_level\": \"Grade 11\",\n  \"status\": \"active\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/students/:studentId",
+              "host": ["{{baseUrl}}"],
+              "path": ["students", ":studentId"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Classes",
+      "item": [
+        {
+          "name": "Create Class",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"school_id\": \"uuid-here\",\n  \"name\": \"Mathematics 10A\",\n  \"code\": \"MATH10A\",\n  \"year\": 2024,\n  \"term\": \"Term1\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/classes",
+              "host": ["{{baseUrl}}"],
+              "path": ["classes"]
+            }
+          }
+        },
+        {
+          "name": "Enroll Student in Class",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"student_id\": \"uuid-here\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/classes/:classId/enroll",
+              "host": ["{{baseUrl}}"],
+              "path": ["classes", ":classId", "enroll"]
+            }
+          }
+        },
+        {
+          "name": "Get Class Students",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/classes/:classId/students",
+              "host": ["{{baseUrl}}"],
+              "path": ["classes", ":classId", "students"]
+            }
+          }
+        },
+        {
+          "name": "Create Timetable Entry",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"weekday\": 0,\n  \"start_time\": \"09:00\",\n  \"end_time\": \"10:00\",\n  \"subject\": \"Mathematics\",\n  \"teacher_id\": \"uuid-here\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/classes/:classId/timetable",
+              "host": ["{{baseUrl}}"],
+              "path": ["classes", ":classId", "timetable"]
+            }
+          }
+        },
+        {
+          "name": "Get Class Timetable",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/classes/:classId/timetable",
+              "host": ["{{baseUrl}}"],
+              "path": ["classes", ":classId", "timetable"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Attendance",
+      "item": [
+        {
+          "name": "Mark Attendance (Bulk)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"class_id\": \"uuid-here\",\n  \"date\": \"2024-01-15\",\n  \"records\": [\n    {\n      \"student_id\": \"uuid-1\",\n      \"status\": \"present\",\n      \"notes\": \"\"\n    },\n    {\n      \"student_id\": \"uuid-2\",\n      \"status\": \"absent\",\n      \"notes\": \"Sick leave\"\n    },\n    {\n      \"student_id\": \"uuid-3\",\n      \"status\": \"late\",\n      \"notes\": \"Arrived at 9:15\"\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/attendance/mark",
+              "host": ["{{baseUrl}}"],
+              "path": ["attendance", "mark"]
+            }
+          }
+        },
+        {
+          "name": "Get Student Attendance",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/attendance/student/:studentId?from=2024-01-01&to=2024-12-31",
+              "host": ["{{baseUrl}}"],
+              "path": ["attendance", "student", ":studentId"],
+              "query": [
+                {"key": "from", "value": "2024-01-01"},
+                {"key": "to", "value": "2024-12-31"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Class Attendance",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/attendance/class/:classId?date=2024-01-15",
+              "host": ["{{baseUrl}}"],
+              "path": ["attendance", "class", ":classId"],
+              "query": [
+                {"key": "date", "value": "2024-01-15"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Generate Attendance Report",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/attendance/report/class/:classId?from=2024-01-01&to=2024-12-31",
+              "host": ["{{baseUrl}}"],
+              "path": ["attendance", "report", "class", ":classId"],
+              "query": [
+                {"key": "from", "value": "2024-01-01"},
+                {"key": "to", "value": "2024-12-31"}
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Grades",
+      "item": [
+        {
+          "name": "Enter Grades",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"class_id\": \"uuid-here\",\n  \"term\": \"Term1\",\n  \"grades\": [\n    {\n      \"student_id\": \"uuid-1\",\n      \"subject\": \"Mathematics\",\n      \"assessment_type\": \"exam\",\n      \"score\": 85,\n      \"max_score\": 100,\n      \"remarks\": \"Excellent work\"\n    },\n    {\n      \"student_id\": \"uuid-2\",\n      \"subject\": \"Mathematics\",\n      \"assessment_type\": \"exam\",\n      \"score\": 72,\n      \"max_score\": 100,\n      \"remarks\": \"Good effort\"\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/grades/entry",
+              "host": ["{{baseUrl}}"],
+              "path": ["grades", "entry"]
+            }
+          }
+        },
+        {
+          "name": "Get Student Grades",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/grades/student/:studentId?term=Term1",
+              "host": ["{{baseUrl}}"],
+              "path": ["grades", "student", ":studentId"],
+              "query": [
+                {"key": "term", "value": "Term1"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Class Grades",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/grades/class/:classId?term=Term1&subject=Mathematics",
+              "host": ["{{baseUrl}}"],
+              "path": ["grades", "class", ":classId"],
+              "query": [
+                {"key": "term", "value": "Term1"},
+                {"key": "subject", "value": "Mathematics"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Generate Student Report",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/grades/report/student/:studentId?term=Term1",
+              "host": ["{{baseUrl}}"],
+              "path": ["grades", "report", "student", ":studentId"],
+              "query": [
+                {"key": "term", "value": "Term1"}
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Messages",
+      "item": [
+        {
+          "name": "Send Message",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"recipient_id\": \"uuid-here\",\n  \"recipient_type\": \"user\",\n  \"content\": \"Hello, this is a test message.\",\n  \"metadata\": {}\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/messages",
+              "host": ["{{baseUrl}}"],
+              "path": ["messages"]
+            }
+          }
+        },
+        {
+          "name": "Get Inbox",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/messages/inbox?page=1&per_page=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["messages", "inbox"],
+              "query": [
+                {"key": "page", "value": "1"},
+                {"key": "per_page", "value": "20"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Mark Message as Read",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/messages/:messageId/read",
+              "host": ["{{baseUrl}}"],
+              "path": ["messages", ":messageId", "read"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Events",
+      "item": [
+        {
+          "name": "Create Event",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"school_id\": \"uuid-here\",\n  \"title\": \"Parent-Teacher Conference\",\n  \"description\": \"Annual parent-teacher meeting to discuss student progress.\",\n  \"start_datetime\": \"2024-02-15T09:00:00Z\",\n  \"end_datetime\": \"2024-02-15T17:00:00Z\",\n  \"visibility\": \"school\",\n  \"metadata\": {}\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["events"]
+            }
+          }
+        },
+        {
+          "name": "List Events",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/events/school/:schoolId?from=2024-01-01T00:00:00Z&to=2024-12-31T23:59:59Z",
+              "host": ["{{baseUrl}}"],
+              "path": ["events", "school", ":schoolId"],
+              "query": [
+                {"key": "from", "value": "2024-01-01T00:00:00Z"},
+                {"key": "to", "value": "2024-12-31T23:59:59Z"}
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

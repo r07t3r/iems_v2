@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="I.E.M.S - Integrated Educational Management System">
+    <title>I.E.M.S - Educational Management System</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <span class="material-icons me-2 brand-icon">school</span>
+                <span class="brand-text">I.E.M.S</span>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">ABOUT</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#roadmap">ROADMAP</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features">FEATURES</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#faq">FAQ</a>
+                    </li>
+                    <li class="nav-item ms-3">
+                        <a href="login.html" class="btn btn-outline-primary">LOGIN</a>
+                    </li>
+                    <li class="nav-item ms-2">
+                        <a href="register.html" class="btn btn-primary">GET STARTED</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with City Background -->
+    <section class="hero-section">
+        <div class="city-background"></div>
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="row align-items-center min-vh-100">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="scroll-indicator">
+                        <span class="scroll-text">SCROLL</span>
+                        <div class="scroll-line"></div>
+                        <span class="material-icons scroll-icon">arrow_downward</span>
+                    </div>
+                    
+                    <h1 class="hero-title">
+                        Road Map
+                    </h1>
+                    
+                    <div class="hero-divider"></div>
+                    
+                    <p class="hero-description">
+                        Our road map defines our goals and desired outcome for I.E.M.S for the next 18 months. It starts with the product development and ends with the nationwide roll out. It includes all the major steps and milestones needed to reach our goals.
+                    </p>
+                    
+                    <div class="hero-stats mt-5">
+                        <div class="stat-item">
+                            <div class="stat-value" data-count="500">0</div>
+                            <div class="stat-label">Schools</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" data-count="50000">0</div>
+                            <div class="stat-label">Students</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" data-count="99">0</div>
+                            <div class="stat-label">% Uptime</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="hero-visual">
+                        <!-- Animated elements will be here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Roadmap Timeline Section -->
+    <section class="roadmap-section" id="roadmap">
+        <div class="container">
+            <div class="section-header text-center mb-5">
+                <h2 class="section-title">Development Milestones</h2>
+                <p class="section-subtitle">Phased approach to building the future of education management</p>
+            </div>
+
+            <div class="timeline">
+                <!-- Milestone 1 -->
+                <div class="timeline-item" data-aos="fade-up">
+                    <div class="timeline-dot completed"></div>
+                    <div class="timeline-content">
+                        <div class="milestone-badge">M1</div>
+                        <div class="milestone-status status-completed">
+                            <span class="material-icons">check_circle</span>
+                            <span>COMPLETED</span>
+                        </div>
+                        <h3 class="milestone-title">Core MVP</h3>
+                        <p class="milestone-desc">Foundation: Authentication, user roles, school creation, student enrollment, and basic dashboards.</p>
+                        <div class="milestone-features">
+                            <div class="feature-chip">
+                                <span class="material-icons">verified</span>
+                                Authentication System
+                            </div>
+                            <div class="feature-chip">
+                                <span class="material-icons">verified</span>
+                                Role Management
+                            </div>
+                            <div class="feature-chip">
+                                <span class="material-icons">verified</span>
+                                Student Enrollment
+                            </div>
+                            <div class="feature-chip">
+                                <span class="material-icons">verified</span>
+                                Basic Dashboards
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Milestone 2 -->
+                <div class="timeline-item" data-aos="fade-up" data-aos-delay="100">
+                    <div class="timeline-dot in-progress"></div>
+                    <div class="timeline-content">
+                        <div class="milestone-badge">M2</div>
+                        <div class="milestone-status status-progress">
+                            <span class="material-icons">autorenew</span>
+                            <span>IN PROGRESS</span>
+                        </div>
+                        <h3 class="milestone-title">Classes, Attendance & Grades</h3>
+                        <p class="milestone-desc">Core academic management: Class creation, timetables, bulk attendance marking, and digital gradebook.</p>
+                        <div class="milestone-features">
+                            <div class="feature-chip">
+                                <span class="material-icons">class</span>
+                                Class Management
+                            </div>
+                            <div class="feature-chip">
+                                <span class="material-icons">schedule</span>
+                                Timetable Builder
+                            </div>
+                            <div class="feature-chip">
+                                <span class="material-icons">fact_check</span>
+                                Attendance Tracking
+                            </div>
+                            <div class="feature-chip">
+                                <span class="material-icons">grade</span>
+                                Gradebook System
+                            </div>
+                        </div>
+                        <div class="progress-bar-container mt-3">
+                            <div class="progress-bar" style="width: 75%">75%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Milestone 3 -->
+                <div class="timeline-item" data-aos="fade-up" data-aos-delay="200">
+                    <div class="timeline-dot upcoming"></div>
+                    <div class="timeline-content">
+                        <div class="milestone-badge">M3</div>
+                        <div class="milestone-status status-upcoming">
+                            <span class="material-icons">schedule</span>
+                            <span>UPCOMING</span>
+                        </div>
+                        <h3 class="milestone-title">Messaging & Notifications</h3>
+                        <p class="milestone-desc">Real-time communication: In-app messaging and Web Push notifications for critical updates.</p>
+                        <div class="milestone-features">
+                            <div class="feature-chip">
+                                <span class="material-icons">chat</span>
+                                Direct Messaging
+                            </div>
+                            <div class="feature-chip">
+                                <span class="material-icons">notifications</span>
+                                Push Notifications
+                            </div>
+                            <div class="feature-chip">
+                                <span class="material-icons">warning</span>
+                                Absence Alerts
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Milestone 4 -->
+                <div class="timeline-item" data-aos="fade-up" data-aos-delay="300">
+                    <div class="timeline-dot upcoming"></div>
+                    <div class="timeline-content">
+                        <div class="milestone-badge">M4</div>
+                        <div class="milestone-status status-upcoming">
+                            <span class="material-icons">schedule</span>
+                            <span>UPCOMING</span>
+                        </div>
+                        <h3 class="milestone-title">PWA & Offline Sync</h3>
+                        <p class="milestone-desc">Progressive Web App with offline capabilities and background synchronization.</p>
+                        <div class="milestone-features">
+                            <div class="feature-chip">
+                                <span class="material-icons">cloud_off</span>
+                                Offline Mode
+                            </div>
+                            <div class="feature-chip">
+                                <span class="material-icons">sync</span>
+                                Background Sync
+                            </div>
+                            <div class="feature-chip">
+                                <span class="material-icons">install_mobile</span>
+                                PWA Install
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Milestone 5 -->
+                <div class="timeline-item" data-aos="fade-up" data-aos-delay="400">
+                    <div class="timeline-dot upcoming"></div>
+                    <div class="timeline-content">
+                        <div class="milestone-badge">M5</div>
+                        <div class="milestone-status status-upcoming">
+                            <span class="material-icons">schedule</span>
+                            <span>UPCOMING</span>
+                        </div>
+                        <h3 class="milestone-title">Admin & Reporting</h3>
+                        <p class="milestone-desc">Comprehensive admin tools, audit logs, and advanced reporting dashboards.</p>
+                        <div class="milestone-features">
+                            <div class="feature-chip">
+                                <span class="material-icons">admin_panel_settings</span>
+                                Admin Dashboard
+                            </div>
+                            <div class="feature-chip">
+                                <span class="material-icons">assessment</span>
+                                Advanced Reports
+                            </div>
+                            <div class="feature-chip">
+                                <span class="material-icons">history</span>
+                                Audit Logs
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" id="features">
+        <div class="container">
+            <div class="section-header text-center mb-5">
+                <h2 class="section-title">Powerful Features</h2>
+                <p class="section-subtitle">Everything you need to manage your educational institution</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4" data-aos="fade-up">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <span class="material-icons">security</span>
+                        </div>
+                        <h3>Enterprise Security</h3>
+                        <p>OWASP-compliant authentication with Argon2 encryption and role-based access control.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <span class="material-icons">cloud_sync</span>
+                        </div>
+                        <h3>Cloud Powered</h3>
+                        <p>Built on Supabase with automatic backups and 99.9% uptime guarantee.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <span class="material-icons">speed</span>
+                        </div>
+                        <h3>Lightning Fast</h3>
+                        <p>Optimized performance handling 500+ concurrent users with ease.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content text-center">
+                <h2 class="cta-title">Ready to Transform Your School?</h2>
+                <p class="cta-description">Join hundreds of schools already using I.E.M.S</p>
+                <div class="cta-buttons">
+                    <a href="register.html" class="btn btn-primary btn-lg">Get Started Free</a>
+                    <a href="#contact" class="btn btn-outline-light btn-lg">Contact Sales</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="footer-brand">
+                        <span class="material-icons me-2">school</span>
+                        <span>I.E.M.S</span>
+                    </div>
+                    <p class="footer-desc">Integrated Educational Management System - The future of school management.</p>
+                </div>
+                <div class="col-md-2 mb-4">
+                    <h5>Product</h5>
+                    <ul class="footer-links">
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#roadmap">Roadmap</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-2 mb-4">
+                    <h5>Company</h5>
+                    <ul class="footer-links">
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#careers">Careers</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Stay Updated</h5>
+                    <p>Subscribe to our newsletter</p>
+                    <div class="newsletter-form">
+                        <input type="email" class="form-control" placeholder="Your email">
+                        <button class="btn btn-primary">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 I.E.M.S. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- AOS Animation -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="js/main.js"></script>
+</body>
+</html>

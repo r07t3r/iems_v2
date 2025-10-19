@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - I.E.M.S</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="dashboard-page">
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="brand-logo">
+                <span class="material-icons">school</span>
+                <span>I.E.M.S</span>
+            </div>
+            <button class="btn-close-sidebar" onclick="toggleSidebar()">
+                <span class="material-icons">close</span>
+            </button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item active">
+                <span class="material-icons">dashboard</span>
+                <span>Dashboard</span>
+            </a>
+            <a href="students.html" class="nav-item">
+                <span class="material-icons">people</span>
+                <span>Students</span>
+            </a>
+            <a href="classes.html" class="nav-item">
+                <span class="material-icons">class</span>
+                <span>Classes</span>
+            </a>
+            <a href="attendance.html" class="nav-item">
+                <span class="material-icons">fact_check</span>
+                <span>Attendance</span>
+            </a>
+            <a href="grades.html" class="nav-item">
+                <span class="material-icons">grade</span>
+                <span>Grades</span>
+            </a>
+            <a href="timetable.html" class="nav-item">
+                <span class="material-icons">schedule</span>
+                <span>Timetable</span>
+            </a>
+            <a href="messages.html" class="nav-item">
+                <span class="material-icons">chat</span>
+                <span>Messages</span>
+                <span class="badge">3</span>
+            </a>
+            <a href="events.html" class="nav-item">
+                <span class="material-icons">event</span>
+                <span>Events</span>
+            </a>
+            <a href="reports.html" class="nav-item">
+                <span class="material-icons">assessment</span>
+                <span>Reports</span>
+            </a>
+            <a href="settings.html" class="nav-item">
+                <span class="material-icons">settings</span>
+                <span>Settings</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button class="btn-logout" onclick="handleLogout()">
+                <span class="material-icons">logout</span>
+                <span>Logout</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Bar -->
+        <div class="topbar">
+            <button class="btn-toggle-sidebar" onclick="toggleSidebar()">
+                <span class="material-icons">menu</span>
+            </button>
+
+            <div class="topbar-search">
+                <span class="material-icons">search</span>
+                <input type="text" placeholder="Search students, classes, or records...">
+            </div>
+
+            <div class="topbar-actions">
+                <button class="btn-icon" title="Notifications">
+                    <span class="material-icons">notifications</span>
+                    <span class="notification-badge">5</span>
+                </button>
+                
+                <div class="user-menu">
+                    <button class="btn-user-menu" onclick="toggleUserMenu()">
+                        <div class="user-avatar" id="userAvatar">
+                            <span class="material-icons">person</span>
+                        </div>
+                        <div class="user-info">
+                            <span class="user-name" id="userName">Loading...</span>
+                            <span class="user-role" id="userRole">...</span>
+                        </div>
+                        <span class="material-icons">expand_more</span>
+                    </button>
+                    
+                    <div class="user-dropdown" id="userDropdown">
+                        <a href="profile.html">
+                            <span class="material-icons">person</span>
+                            Profile
+                        </a>
+                        <a href="settings.html">
+                            <span class="material-icons">settings</span>
+                            Settings
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" onclick="handleLogout()">
+                            <span class="material-icons">logout</span>
+                            Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Content -->
+        <div class="content-area">
+            <div class="content-header">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p class="text-muted">Welcome back! Here's your overview</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-outline-primary">
+                        <span class="material-icons">file_download</span>
+                        Export Report
+                    </button>
+                    <button class="btn btn-primary">
+                        <span class="material-icons">add</span>
+                        Quick Action
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="row g-4 mb-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="stat-card">
+                        <div class="stat-icon bg-primary">
+                            <span class="material-icons">people</span>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="totalStudents">0</div>
+                            <div class="stat-label">Total Students</div>
+                        </div>
+                        <div class="stat-trend positive">
+                            <span class="material-icons">trending_up</span>
+                            <span>12% from last month</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="stat-card">
+                        <div class="stat-icon bg-success">
+                            <span class="material-icons">fact_check</span>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="attendanceRate">0%</div>
+                            <div class="stat-label">Attendance Rate</div>
+                        </div>
+                        <div class="stat-trend positive">
+                            <span class="material-icons">trending_up</span>
+                            <span>3% from yesterday</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="stat-card">
+                        <div class="stat-icon bg-warning">
+                            <span class="material-icons">class</span>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="activeClasses">0</div>
+                            <div class="stat-label">Active Classes</div>
+                        </div>
+                        <div class="stat-trend neutral">
+                            <span class="material-icons">remove</span>
+                            <span>No change</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="stat-card">
+                        <div class="stat-icon bg-info">
+                            <span class="material-icons">event</span>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="upcomingEvents">0</div>
+                            <div class="stat-label">Upcoming Events</div>
+                        </div>
+                        <div class="stat-trend positive">
+                            <span class="material-icons">trending_up</span>
+                            <span>2 this week</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content Grid -->
+            <div class="row g-4">
+                <!-- Recent Activity -->
+                <div class="col-lg-8">
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>Recent Activity</h3>
+                            <button class="btn-link">View All</button>
+                        </div>
+                        <div class="activity-list" id="activityList">
+                            <div class="activity-item">
+                                <div class="activity-icon bg-primary">
+                                    <span class="material-icons">person_add</span>
+                                </div>
+                                <div class="activity-content">
+                                    <p><strong>New student enrolled</strong></p>
+                                    <span class="text-muted">John Doe enrolled in Grade 10A</span>
+                                </div>
+                                <span class="activity-time">2 hours ago</span>
+                            </div>
+                            
+                            <div class="activity-item">
+                                <div class="activity-icon bg-success">
+                                    <span class="material-icons">fact_check</span>
+                                </div>
+                                <div class="activity-content">
+                                    <p><strong>Attendance marked</strong></p>
+                                    <span class="text-muted">Class 10A attendance completed</span>
+                                </div>
+                                <span class="activity-time">4 hours ago</span>
+                            </div>
+                            
+                            <div class="activity-item">
+                                <div class="activity-icon bg-warning">
+                                    <span class="material-icons">grade</span>
+                                </div>
+                                <div class="activity-content">
+                                    <p><strong>Grades updated</strong></p>
+                                    <span class="text-muted">Mathematics exam grades posted</span>
+                                </div>
+                                <span class="activity-time">Yesterday</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="dashboard-card mt-4">
+                        <div class="card-header">
+                            <h3>Quick Actions</h3>
+                        </div>
+                        <div class="quick-actions">
+                            <a href="students.html?action=enroll" class="quick-action-item">
+                                <span class="material-icons">person_add</span>
+                                <span>Enroll Student</span>
+                            </a>
+                            <a href="attendance.html?action=mark" class="quick-action-item">
+                                <span class="material-icons">fact_check</span>
+                                <span>Mark Attendance</span>
+                            </a>
+                            <a href="grades.html?action=enter" class="quick-action-item">
+                                <span class="material-icons">grade</span>
+                                <span>Enter Grades</span>
+                            </a>
+                            <a href="messages.html?action=compose" class="quick-action-item">
+                                <span class="material-icons">send</span>
+                                <span>Send Message</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar Widgets -->
+                <div class="col-lg-4">
+                    <!-- Today's Schedule -->
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>Today's Schedule</h3>
+                        </div>
+                        <div class="schedule-list" id="todaySchedule">
+                            <div class="schedule-item">
+                                <div class="schedule-time">09:00 AM</div>
+                                <div class="schedule-content">
+                                    <p><strong>Mathematics</strong></p>
+                                    <span class="text-muted">Grade 10A - Room 201</span>
+                                </div>
+                            </div>
+                            <div class="schedule-item">
+                                <div class="schedule-time">11:00 AM</div>
+                                <div class="schedule-content">
+                                    <p><strong>Physics</strong></p>
+                                    <span class="text-muted">Grade 11B - Lab 1</span>
+                                </div>
+                            </div>
+                            <div class="schedule-item">
+                                <div class="schedule-time">02:00 PM</div>
+                                <div class="schedule-content">
+                                    <p><strong>Chemistry</strong></p>
+                                    <span class="text-muted">Grade 12A - Lab 2</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Upcoming Events -->
+                    <div class="dashboard-card mt-4">
+                        <div class="card-header">
+                            <h3>Upcoming Events</h3>
+                            <a href="events.html" class="btn-link">View All</a>
+                        </div>
+                        <div class="events-list" id="upcomingEventsList">
+                            <div class="event-item">
+                                <div class="event-date">
+                                    <span class="date-day">15</span>
+                                    <span class="date-month">Jan</span>
+                                </div>
+                                <div class="event-content">
+                                    <p><strong>Parent-Teacher Meeting</strong></p>
+                                    <span class="text-muted">09:00 AM - 05:00 PM</span>
+                                </div>
+                            </div>
+                            <div class="event-item">
+                                <div class="event-date">
+                                    <span class="date-day">20</span>
+                                    <span class="date-month">Jan</span>
+                                </div>
+                                <div class="event-content">
+                                    <p><strong>Sports Day</strong></p>
+                                    <span class="text-muted">08:00 AM - 04:00 PM</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Notifications -->
+                    <div class="dashboard-card mt-4">
+                        <div class="card-header">
+                            <h3>Notifications</h3>
+                        </div>
+                        <div class="notifications-list">
+                            <div class="notification-item unread">
+                                <span class="material-icons">notification_important</span>
+                                <div>
+                                    <p><strong>Absence Alert</strong></p>
+                                    <span class="text-muted">3 students absent today</span>
+                                </div>
+                            </div>
+                            <div class="notification-item">
+                                <span class="material-icons">info</span>
+                                <div>
+                                    <p><strong>Grade Deadline</strong></p>
+                                    <span class="text-muted">Submit grades by Friday</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
